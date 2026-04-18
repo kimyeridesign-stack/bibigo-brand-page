@@ -1,0 +1,4 @@
+venv/
+.venv/
+*.xlsx
+.DS_Store

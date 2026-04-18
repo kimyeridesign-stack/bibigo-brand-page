@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<meta property="og:title" content="bibigo">
+<meta property="og:description" content="브랜드 > bibigo | CJ더마켓 - CJ제일제당 공식몰">
+<title>브랜드 > bibigo | CJ더마켓 - CJ제일제당 공식몰</title>
+<link rel="shortcut icon" href="https://img.cjthemarket.com/cjom/web/images/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'Malik';
+  src: url('malik/MalikTrial-Extrabold.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'CJONLYONENEW';
+  src: url('font/CJONLYONENEWbodyRegular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'CJONLYONENEW';
+  src: url('font/CJONLYONENEWtitleMedium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'CJONLYONENEW';
+  src: url('font/CJONLYONENEWtitleBold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+/* ==========================================
+   CJ더마켓 bibigo 브랜드관
+   햇반 페이지 구조 기반 재현
+   ========================================== */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Malik', 'CJONLYONENEW', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  color: #111;
+  background: #fff;
+  overflow-x: hidden;
+  font-size: 16px;
+}
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; vertical-align: top; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+strong { font-weight: 700; }
+
+/* 구두점은 CJONLYONENEW 폰트 사용 */
+body, p, span, div, h1, h2, h3, h4, h5, h6 {
+  font-feature-settings: "kern" 1;
+  -webkit-font-feature-settings: "kern" 1;
+  text-rendering: optimizeLegibility;
+}
+/* 한글 문장의 구두점(마침표, 쉼표)을 CJ 폰트로 */
+.philosophy-text-1, .philosophy-text-2 {
+  font-variant-numeric: normal;
+}
+
+/* ==========================================
+   BRAND CATEGORY NAV (햇반 구조 동일)
+   ========================================== */
+.brand-category {
+  overflow: hidden;
+  width: 100%;
+  height: 108px;
+  background-color: #f6f8f8;
+  border-bottom: 1px solid #eee;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.brand-category .brand-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 108px;
+  gap: 0;
+}
+.brand-list .brand-item {
+  margin: 0;
+  width: 100px;
+  text-align: center;
+}
+.brand-list .brand-item a {
+  display: block;
+  height: 108px;
+  padding-top: 14px;
+  box-sizing: border-box;
+}
+.brand-list .brand-item .brand-thumb {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  margin: 0 auto;
+  margin-top: 3px;
+  background-color: #fff;
+  border-radius: 100%;
+  box-sizing: border-box;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.brand-list .brand-item.active .brand-thumb::after {
+  position: absolute;
+  left: -2px; top: -2px;
+  width: 64px; height: 64px;
+  border: 2px solid #1ba774;
+  content: '';
+  border-radius: 100%;
+}
+.brand-list .brand-item img {
+  height: 36px;
+  width: auto;
+  max-width: 100%;
+  display: block;
+  filter: grayscale(1) opacity(.5);
+  transition: all 0.2s;
+  margin-left: 5px;
+}
+.brand-list .brand-item.active img,
+.brand-list .brand-item:hover img { filter: none; opacity: 1; }
+.brand-list .brand-item .brand-name {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 18px;
+  color: #999;
+  font-weight: 500;
+}
+.brand-list .brand-item.active .brand-name { color: #1ba774; font-weight: 700; }
+.brand-list .brand-item:hover .brand-name { color: #1ba774; }
+
+/* 제안 배너 */
+.proposal-bar {
+  background: #d4f4dd;
+  border-bottom: 1px solid #b8e6c4;
+  padding: 10px 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.proposal-scroll {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  animation: scroll-left 30s linear infinite;
+  white-space: nowrap;
+}
+.proposal-scroll-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 20px;
+}
+.proposal-text { 
+  font-size: 12px; 
+  color: #2d5f3d; 
+  line-height: 1.5;
+  font-weight: 500;
+  font-family: 'CJONLYONENEW', 'Noto Sans KR', sans-serif;
+}
+.proposal-text strong { 
+  color: #173822; 
+  font-weight: 700;
+}
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ==========================================
+   K-SECTION-LIST (메인 브랜드 콘텐츠 래퍼)
+   ========================================== */
+.k-section-list {
+  position: relative;
+  overflow: hidden;
+}
+
+/* ==========================================
+   SECTION COMMON
+   ========================================== */
+.k-section {
+  position: relative;
+  width: 100%;
+}
+.section-inner {
+  position: relative;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 30px;
+}
+.k-title {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #111;
+  text-align: center;
+  padding: 50px 0 40px;
+}
+.k-title strong { font-weight: 900; }
+
+/* ==========================================
+   SECTION-01: KV (Hero)
+   ========================================== */
+.section-01 {
+  position: relative;
+  height: 85vh;
+  min-height: 600px;
+  overflow: hidden;
+  background: #0d0d0d;
+}
+.hero-slider {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease-in-out, transform 6s ease-out;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.05); /* Zoom effect */
+}
+.hero-slide.slide-solid-green {
+  background-color: #173822; /* Bibigo solid green */
+  background-image: none !important;
+  transform: scale(1);
+}
+.hero-slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+.hero-slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+  z-index: 1;
+}
+.hero-slide.slide-solid-green::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+  z-index: 1;
+}
+.hero-content {
+  position: absolute;
+  z-index: 2;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.hero-logo-large {
+  width: 640px;
+  height: 320px;
+  max-width: 85vw;
+  background-color: #55c110; /* Bright Green Logo */
+  -webkit-mask-image: url('https://img.cjthemarket.com/images/file/display/313/20240220140040091.svg');
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-image: url('https://img.cjthemarket.com/images/file/display/313/20240220140040091.svg');
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+}
+.hero-slide.active .hero-logo-large {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s ease-out 0.8s, transform 0.8s ease-out 0.8s;
+}
+.hero-title {
+  font-size: clamp(52px, 7vw, 96px);
+  font-weight: 900;
+  line-height: 1.04;
+  color: #fff;
+  margin: 0;
+}
+.rhythmic-text span, .rhythmic-text em {
+  display: block;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+}
+.rhythmic-text em { color: #fff; font-style: normal; }
+.rhythmic-text em.green-text { color: #55c110; }
+
+.hero-slide.active .rhythmic-text span {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s ease-out 0.8s, transform 0.8s ease-out 0.8s;
+}
+.hero-slide.active .rhythmic-text em {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s ease-out 1.2s, transform 0.8s ease-out 1.2s;
+}
+
+/* ==========================================
+   SECTION-02: 브랜드 철학 KV
+   ========================================== */
+.section-02-new {
+  position: relative;
+  background-color: #004121;
+  z-index: 10;
+  padding: 120px 0;
+}
+.wave-divider {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  width: 100%;
+  line-height: 0;
+  font-size: 0;
+  z-index: 10;
+  margin-bottom: -1px;
+}
+.wave-divider img {
+  position: absolute;
+  bottom: 0; 
+  left: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.content-wrapper {
+  position: relative;
+  padding: 40px 30px 100px;
+  max-width: 1060px;
+  margin: 0 auto;
+  z-index: 10;
+}
+
+/* Wobbly 'Who we are' badge */
+.who-we-are {
+  position: relative;
+  background: #55c110;
+  color: #fff;
+  font-size: clamp(16px, 2vw, 28px);
+  font-weight: 900;
+  padding: 10px 24px;
+  border-radius: 12px;
+  transform: rotate(-8deg);
+  z-index: 20;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  display: inline-block;
+  font-family: 'Arial', sans-serif;
+  letter-spacing: -0.5px;
+  margin-bottom: 24px;
+  left: -8px; /* 회전으로 인한 시각적 여백 보정 */
+}
+
+.content-text-1 {
+  position: relative;
+  margin-bottom: 60px;
+  z-index: 10;
+  text-align: left;
+}
+.content-text-2 {
+  position: relative;
+  z-index: 10;
+  text-align: right;
+}
+
+.philosophy-text-1 {
+  color: #fff;
+  font-size: clamp(16px, 1.8vw, 24px);
+  line-height: 1.6;
+  font-weight: 400;
+  word-break: keep-all;
+  font-family: 'CJONLYONENEW', 'Noto Sans KR', sans-serif;
+}
+.highlight-green {
+  color: #55c110;
+  font-size: clamp(20px, 2.5vw, 32px);
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: inline-block;
+}
+
+.philosophy-text-2 {
+  color: #fff;
+  font-size: clamp(15px, 1.6vw, 22px);
+  line-height: 1.7;
+  font-weight: 400;
+  margin-bottom: 40px;
+  word-break: keep-all;
+  font-family: 'CJONLYONENEW', 'Noto Sans KR', sans-serif;
+}
+
+.philosophy-title {
+  color: #fff;
+  font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; /* CJ 전용 폰트의 대문자 고정 문제 우회 */
+  font-size: clamp(20px, 2.5vw, 28px);
+  font-weight: 900;
+  line-height: 1.1;
+  text-align: right;
+}
+.philosophy-title span {
+  display: block;
+  font-weight: 900;
+  color: #ff6b00;
+  margin-top: 10px;
+}
+
+/* Food illustrations floating around */
+.food-illust {
+  position: absolute;
+  z-index: 5;
+}
+.food-illust img {
+  width: 100%;
+  display: block;
+}
+
+.food-1 { top: -220px; right: calc(10% - 220px); left: auto; width: 25.9%; max-width: 339px; } /* 대: 만두 - 전체 오른쪽 90px 누적 추가 이동 */
+.food-1 img { animation: float 8s ease-in-out infinite reverse; }
+.food-2 { top: 10px; right: -140px; left: auto; width: 13%; max-width: 140px; } /* 중: 브로콜리 - 전체 오른쪽 90px 누적 추가 이동 */
+.food-2 img { animation: float 6s ease-in-out infinite; }
+.food-3 { top: -30px; right: calc(26% - 175px); left: auto; width: 10.4%; max-width: 108px; } /* 소: 당근 - 전체 오른쪽 90px 누적 추가 이동 */
+.food-3 img { animation: float 7s ease-in-out infinite; }
+
+.food-6 { top: 355px; left: calc(12% - 240px); width: 10%; max-width: 100px; } /* 소: 고추 - 전체 왼쪽 190px 추가 이동 */
+.food-6 img { animation: float 8s ease-in-out infinite; }
+.food-4 { top: 405px; left: calc(24% - 200px); width: 15.3%; max-width: 168.3px; } /* 중: 계란 - 전체 왼쪽 190px 추가 이동 */
+.food-4 img { animation: float 6s ease-in-out infinite reverse; }
+.food-5 { top: 500px; left: calc(10% - 250px); width: 21.9%; max-width: 248px; } /* 대: 양파 - 전체 왼쪽 190px 추가 이동 */
+.food-5 img { animation: float 5s ease-in-out infinite; }
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* ==========================================
+   SECTION-03: 캠페인 영상 (Overlap Layout)
+   ========================================== */
+.section-03 {
+  background: #fff;
+  padding: 0 0 180px;
+}
+.section-03 .video-overlap-container {
+  position: relative;
+  max-width: 1060px;
+  margin: 0 auto;
+  margin-top: -300px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+  z-index: 20;
+  background: #000;
+  display: flex;
+  justify-content: center;
+}
+.section-03 .video-overlap-container iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+.section-03 .video-copy {
+  text-align: center;
+  margin-top: 80px;
+}
+.section-03 .video-copy h3 {
+  font-size: clamp(28px, 3.5vw, 42px);
+  font-weight: 900;
+  color: #111;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+.section-03 .video-copy p {
+  font-size: clamp(16px, 1.8vw, 20px);
+  color: #555;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   SECTION-04: 글로벌 스토리 (통계/수치)
+   ========================================== */
+.section-04 {
+  background: #111;
+  padding: 160px 0;
+}
+.section-04 .k-title { color: #fff; }
+.section-04 .k-title strong { color: #c8001e; }
+.global-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin-bottom: 80px;
+}
+.global-stat-box {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.07);
+  padding: 44px 36px;
+  text-align: center;
+  transition: background .2s;
+}
+.global-stat-box:hover { background: rgba(200,0,30,.1); }
+.global-stat-num {
+  font-size: 52px;
+  font-weight: 900;
+  color: #c8001e;
+  line-height: 1;
+  display: block;
+  margin-bottom: 12px;
+}
+.global-stat-label {
+  font-size: 14px;
+  color: rgba(255,255,255,.45);
+  line-height: 1.6;
+}
+.global-story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.global-story-item {
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.07);
+  padding: 48px 44px;
+  position: relative;
+  overflow: hidden;
+}
+.global-story-item::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 0; height: 3px;
+  background: #c8001e;
+  transition: width .4s;
+}
+.global-story-item:hover::before { width: 100%; }
+.global-story-year {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #c8001e;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.global-story-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+.global-story-desc {
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgba(255,255,255,.45);
+}
+
+/* ==========================================
+   SECTION-05: 브랜드 캠페인 영상
+   ========================================== */
+.section-05 {
+  background: #fff;
+  padding: 100px 0;
+}
+.mv-list-wrap { margin-top: 20px; }
+.mv-list { display: flex; gap: 2px; }
+.mv-item {
+  flex: 1;
+  cursor: pointer;
+  transition: transform .25s;
+  position: relative;
+}
+.mv-item:hover { transform: translateY(-4px); }
+.mv-item .k-img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #1a1a1a;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mv-item .k-img .thumb-emoji { font-size: 64px; }
+.mv-item .k-img .play-icon {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 56px; height: 56px;
+  background: rgba(255,255,255,.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mv-item .k-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: .7;
+  transition: opacity .3s;
+}
+.mv-item:hover .k-img img { opacity: 1; }
+.mv-item .k-text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #333;
+  margin-top: 14px;
+  padding: 0 4px;
+}
+
+/* ==========================================
+   SECTION-06: 브랜드 변화 스토리
+   ========================================== */
+.section-06 {
+  background: #fbf6ef;
+  padding: 100px 0;
+}
+.mv-change-wrap { margin-top: 20px; }
+.mv-change {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.mv-change-item {
+  background: #fff;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 360px;
+  overflow: hidden;
+}
+.mv-change-item .k-img-wrap {
+  background: #f0ebe5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+  position: relative;
+  overflow: hidden;
+}
+.mv-change-item .k-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+.mv-change-item .txts {
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.mv-change-item .txt1 {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #c8001e;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.mv-change-item .txt2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+.mv-change-item .txt3 {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #777;
+}
+.mv-change-item .btn-more {
+  margin-top: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #c8001e;
+  text-decoration: none;
+  transition: gap .2s;
+}
+.mv-change-item .btn-more:hover { gap: 12px; }
+
+/* ==========================================
+   AI SECTION (추가 제안)
+   ========================================== */
+.section-ai {
+  background: #0d0d0d;
+  padding: 100px 0;
+  position: relative;
+  overflow: hidden;
+}
+.section-ai::before {
+  content: 'AI';
+  position: absolute;
+  right: -20px;
+  top: -40px;
+  font-size: 300px;
+  font-weight: 900;
+  color: rgba(200,0,30,.04);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+.ai-new-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(201,168,76,.08);
+  border: 1px solid rgba(201,168,76,.3);
+  color: #c9a84c;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 14px;
+  letter-spacing: 1.5px;
+  margin-bottom: 20px;
+}
+.ai-new-badge span {
+  width: 6px; height: 6px;
+  background: #c9a84c;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:.3} }
+.section-ai .k-title { color: #fff; text-align: left; padding: 0 0 20px; }
+.ai-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.ai-desc {
+  font-size: 15px;
+  line-height: 1.9;
+  color: rgba(255,255,255,.4);
+  margin-bottom: 36px;
+}
+/* Chat UI */
+.chat-box {
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.1);
+}
+.chat-head {
+  background: rgba(200,0,30,.12);
+  border-bottom: 1px solid rgba(200,0,30,.25);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.chat-avatar {
+  width: 32px; height: 32px;
+  background: #c8001e;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.chat-head-t { font-size: 14px; font-weight: 700; color: #fff; }
+.chat-head-s { font-size: 11px; color: rgba(255,255,255,.35); }
+.chat-online {
+  width: 8px; height: 8px;
+  background: #4caf50;
+  border-radius: 50%;
+  margin-left: auto;
+  animation: pulse 2s infinite;
+}
+.chat-msgs {
+  height: 280px;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scroll-behavior: smooth;
+}
+.chat-msgs::-webkit-scrollbar { width: 3px; }
+.chat-msgs::-webkit-scrollbar-thumb { background: rgba(255,255,255,.1); }
+.cmsg {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.cmsg.user { flex-direction: row-reverse; }
+.cmsg-av {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+}
+.cmsg.bot .cmsg-av { background: #c8001e; }
+.cmsg.user .cmsg-av { background: rgba(255,255,255,.12); }
+.cmsg-b {
+  max-width: 78%;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(255,255,255,.82);
+}
+.cmsg.bot .cmsg-b {
+  background: rgba(255,255,255,.05);
+  border-left: 2px solid #c8001e;
+}
+.cmsg.user .cmsg-b {
+  background: rgba(200,0,30,.18);
+  border-right: 2px solid #c8001e;
+  text-align: right;
+}
+.chat-quick {
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-top: 1px solid rgba(255,255,255,.05);
+}
+.qbtn {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.08);
+  color: rgba(255,255,255,.5);
+  font-size: 11px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all .2s;
+}
+.qbtn:hover { background: rgba(200,0,30,.2); color: #fff; border-color: rgba(200,0,30,.4); }
+.chat-input-row {
+  border-top: 1px solid rgba(255,255,255,.07);
+  padding: 14px 20px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.chat-input {
+  flex: 1;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  color: #fff;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color .2s;
+}
+.chat-input::placeholder { color: rgba(255,255,255,.2); }
+.chat-input:focus { border-color: rgba(200,0,30,.45); }
+.chat-send {
+  background: #c8001e;
+  border: none;
+  color: #fff;
+  width: 40px; height: 40px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: background .2s;
+}
+.chat-send:hover { background: #8b0015; }
+.chat-send:disabled { opacity: .4; cursor: not-allowed; }
+.api-row {
+  padding: 10px 20px;
+  background: rgba(201,168,76,.06);
+  border-top: 1px solid rgba(201,168,76,.15);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.api-input {
+  flex: 1;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(201,168,76,.25);
+  color: rgba(255,255,255,.6);
+  padding: 7px 10px;
+  font-size: 11px;
+  font-family: inherit;
+  outline: none;
+}
+.api-input::placeholder { color: rgba(255,255,255,.2); }
+.api-btn {
+  background: #c9a84c;
+  border: none;
+  color: #111;
+  padding: 7px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+#apiStatus { font-size: 11px; color: rgba(255,255,255,.3); margin-left: 4px; }
+.ldots {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+}
+.ldots span {
+  width: 4px; height: 4px;
+  background: rgba(255,255,255,.4);
+  border-radius: 50%;
+  animation: ldot 1.2s ease-in-out infinite;
+}
+.ldots span:nth-child(2) { animation-delay: .2s; }
+.ldots span:nth-child(3) { animation-delay: .4s; }
+@keyframes ldot { 0%,80%,100%{transform:scale(.6);opacity:.3}40%{transform:scale(1);opacity:1} }
+
+/* ==========================================
+   SECTION-08: bibigo 위키 (FAQ)
+   ========================================== */
+.section-08 {
+  background: #fff;
+  padding: 100px 0;
+}
+.wiki-list-wrap { margin-top: 20px; }
+.wiki-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.wiki-list-item { display: contents; }
+.list-item {
+  background: #fdf9f4;
+  padding: 0;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .2s;
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+.list-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 3px;
+  background: #c8001e;
+  transition: width .35s;
+}
+.list-item:hover::after { width: 100%; }
+.list-item:hover { background: #f5e8ea; }
+.list-item dl {
+  padding: 44px 36px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.list-item dl dt {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #333;
+  flex: 1;
+  margin-bottom: 24px;
+}
+.list-item dl dt strong { color: #111; font-weight: 700; }
+.list-item .btn--more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #c8001e;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0;
+  transition: gap .2s;
+}
+.list-item:hover .btn--more { gap: 12px; }
+
+/* FAQ 모달 */
+.faq-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+.faq-modal.open { display: flex; }
+.faq-modal-inner {
+  background: #fff;
+  max-width: 560px;
+  width: 90%;
+  padding: 56px;
+  position: relative;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.faq-modal-q {
+  font-size: 22px;
+  font-weight: 700;
+  color: #111;
+  line-height: 1.5;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #f0f0f0;
+}
+.faq-modal-a {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #555;
+}
+.faq-modal-close {
+  position: absolute;
+  top: 24px; right: 24px;
+  width: 36px; height: 36px;
+  background: #111;
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+}
+
+/* ==========================================
+   SECTION-10: 제품 전체 보기 CTA
+   ========================================== */
+.section-10 {
+  background: #c8001e;
+  position: relative;
+  overflow: hidden;
+}
+.section-10::before {
+  content: 'bibigo';
+  position: absolute;
+  bottom: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 220px;
+  font-weight: 900;
+  color: rgba(255,255,255,.06);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.section-10 .k-img {
+  width: 100%;
+  aspect-ratio: 21/4.5;
+  background: linear-gradient(135deg, #8b0015 0%, #c8001e 40%, #e8001e 100%);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.section-10 .k-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.25);
+}
+.section-10 .k-box {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  text-align: center;
+  padding: 60px;
+}
+.section-10 .k-title {
+  color: #fff;
+  padding: 0 0 16px;
+  font-size: 52px;
+}
+.section-10 .k-subtitle {
+  font-size: 17px;
+  color: rgba(255,255,255,.7);
+  margin-bottom: 44px;
+}
+.btn--more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  color: #c8001e;
+  padding: 18px 44px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all .25s;
+}
+.btn--more:hover { background: #111; color: #fff; gap: 16px; }
+
+/* ==========================================
+   SECTION-13: 다른 브랜드관
+   ========================================== */
+.section-13 {
+  background: #fff;
+  padding: 40px 0 80px;
+  text-align: center;
+}
+.section-13 .k-title {
+  font-size: 28px;
+  padding: 0 0 40px;
+  font-weight: 500;
+}
+.section-13 .k-title strong { color: #55c110; font-weight: 700; }
+.k-list-wrap {}
+.k-list ul {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  list-style: none;
+}
+.k-list ul li a {
+  display: block;
+  width: 320px;
+  height: 320px;
+  overflow: hidden;
+  position: relative;
+  border-radius: 24px;
+  transition: transform .3s, box-shadow .3s;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+.k-list ul li a:hover { 
+  transform: translateY(-8px); 
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+.k-list ul li a img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.k-list ul li a:hover img { 
+  transform: scale(1.05); 
+}
+
+/* ==========================================
+   SCROLL REVEAL
+   ========================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .7s cubic-bezier(.25,.46,.45,.94), transform .7s cubic-bezier(.25,.46,.45,.94);
+}
+.reveal.on { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: .1s; }
+.reveal-d2 { transition-delay: .2s; }
+.reveal-d3 { transition-delay: .3s; }
+
+/* ==========================================
+   FOOTER MINI
+   ========================================== */
+.brand-footer {
+  background: #111;
+  padding: 40px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+}
+.brand-footer-logo {
+  height: 24px;
+  filter: brightness(0) invert(1) opacity(.4);
+}
+.brand-footer-text {
+  font-size: 11px;
+  color: rgba(255,255,255,.3);
+}
+.global-hover-item {
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.global-hover-item:hover {
+  transform: scale(1.06); /* 마우스 호버 시 6% 전체 축소 비율 확대 */
+}
+</style>
+</head>
+<body>
+
+<!-- 제안 배너 -->
+<div class="proposal-bar">
+  <div class="proposal-scroll">
+    <!-- 첫 번째 세트 -->
+    <div class="proposal-scroll-item">
+      <span class="proposal-text">이 페이지는 <strong>CJ제일제당 마케팅 디자인</strong> 포지션을 위한 <strong>bibigo 브랜드관 리뉴얼 기획</strong> 페이지입니다</span>
+    </div>
+    <div class="proposal-scroll-item">
+      <span class="proposal-text">이 페이지는 <strong>CJ제일제당 마케팅 디자인</strong> 포지션을 위한 <strong>bibigo 브랜드관 리뉴얼 기획</strong> 페이지입니다</span>
+    </div>
+    <!-- 두 번째 세트 (애니메이션 끊김 방지용) -->
+    <div class="proposal-scroll-item">
+      <span class="proposal-text">이 페이지는 <strong>CJ제일제당 마케팅 디자인</strong> 포지션을 위한 <strong>bibigo 브랜드관 리뉴얼 기획</strong> 페이지입니다</span>
+    </div>
+    <div class="proposal-scroll-item">
+      <span class="proposal-text">이 페이지는 <strong>CJ제일제당 마케팅 디자인</strong> 포지션을 위한 <strong>bibigo 브랜드관 리뉴얼 기획</strong> 페이지입니다</span>
+    </div>
+  </div>
+</div>
+
+<!-- BRAND CATEGORY NAV -->
+<div class="brand-category">
+  <div class="brand-list">
+    <div class="brand-item active">
+      <a href="#">
+        <div class="brand-thumb">
+          <img src="https://img.cjthemarket.com/images/file/display/313/20240220140040091.svg" alt="bibigo" onerror="this.style.display='none'">
+        </div>
+        <p class="brand-name" style="font-family: 'CJONLYONENEW', 'Noto Sans KR', sans-serif;">비비고</p>
+      </a>
+    </div>
+    <div class="brand-item">
+      <a href="https://www.cjthemarket.com/pc/brand/brandDetail?cjBrndCd=021012" target="_blank">
+        <div class="brand-thumb">
+          <img src="https://img.cjthemarket.com/images/file/display/074/20221017132632091.svg" alt="햇반" onerror="this.style.display='none'">
+        </div>
+        <p class="brand-name">햇반</p>
+      </a>
+    </div>
+    <div class="brand-item">
+      <a href="https://www.cjthemarket.com/pc/brand/brandDetail?cjBrndCd=022012" target="_blank">
+        <div class="brand-thumb">
+          <img src="https://img.cjthemarket.com/images/file/display/095/20230803163327609.svg" alt="고메" onerror="this.style.display='none'">
+        </div>
+        <p class="brand-name">고메</p>
+      </a>
+    </div>
+    <div class="brand-item">
+      <a href="https://www.cjthemarket.com/pc/brand/brandDetail?cjBrndCd=021001" target="_blank">
+        <div class="brand-thumb">
+          <img src="https://img.cjthemarket.com/images/file/display/409/20221017133036831.svg" alt="백설" onerror="this.style.display='none'">
+        </div>
+        <p class="brand-name">백설</p>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- K-SECTION-LIST (브랜드 메인 콘텐츠) -->
+<div class="k-section-list k-bibigo">
+  <div class="member-section">
+
+    <!-- ===== SECTION-01: HERO KV ===== -->
+    <div class="k-section section-01">
+      <div class="hero-slider" id="heroSlider">
+        <!-- 1st: Solid Green with Bright Green Logo -->
+        <div class="hero-slide active slide-solid-green">
+          <div class="hero-content">
+            <div class="hero-logo-large" aria-label="bibigo"></div>
+          </div>
+        </div>
+        <!-- 2nd: 맛있게 즐기go -->
+        <div class="hero-slide" style="background-image: url('images/hero_slide_1.jpg');">
+          <div class="hero-content">
+            <h1 class="hero-title rhythmic-text">
+              <span>맛있게</span>
+              <em>즐기go</em>
+            </h1>
+          </div>
+        </div>
+        <!-- 3rd: 가볍게 챙기go -->
+        <div class="hero-slide" style="background-image: url('images/hero_slide_2.jpg');">
+          <div class="hero-content">
+            <h1 class="hero-title rhythmic-text">
+              <span>가볍게</span>
+              <em>챙기go</em>
+            </h1>
+          </div>
+        </div>
+        <!-- 4th: 오늘을 완성해, bibigo -->
+        <div class="hero-slide" style="background-image: url('images/hero_slide_3.jpg');">
+          <div class="hero-content">
+            <h1 class="hero-title rhythmic-text">
+              <span>오늘을 완성해,</span>
+              <em class="green-text">bibigo</em>
+            </h1>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SECTION-02: 브랜드 철학 KV ===== -->
+    <div class="k-section section-02-new">
+      <div class="wave-divider">
+        <img src="images/wave.png" alt="wave">
+      </div>
+      
+      <div class="content-wrapper">
+
+        <!-- Illustrations placed mainly on the left space since text is on the right -->
+        <div class="food-illust food-1 reveal"><img src="images/mandu.png" alt=""></div>
+        <div class="food-illust food-2 reveal"><img src="images/brocoil.png" alt=""></div>
+        <div class="food-illust food-3 reveal"><img src="images/carrot.png" alt=""></div>
+        <div class="food-illust food-4 reveal"><img src="images/egg.png" alt=""></div>
+        <div class="food-illust food-5 reveal"><img src="images/onion.png" alt=""></div>
+        <div class="food-illust food-6 reveal"><img src="images/pepper.png" alt=""></div>
+
+        <div class="content-text-center" style="position: relative; z-index: 10; text-align: center; display: flex; flex-direction: column; align-items: center;">
+          <div class="reveal">
+            <div style="color: #fff; font-size: clamp(20px, 2.5vw, 32px); font-weight: 800; font-family: 'Malik', 'CJONLYONENEW', 'Noto Sans KR', sans-serif; margin-bottom: 20px; letter-spacing: -0.5px;">Who we are</div>
+            <h2 style="color: #c9e265; font-size: clamp(28px, 3.8vw, 48px); font-weight: 900; font-family: 'CJONLYONENEW', 'Noto Sans KR', sans-serif; line-height: 1.35; margin-bottom: 60px; letter-spacing: -1.5px;">
+              비비고는 음식이 삶을<br>더 맛있게 만들어 준다고 믿어요
+            </h2>
+          </div>
+
+          <div class="reveal reveal-d1">
+            <p style="color: #fff; font-size: clamp(16px, 1.8vw, 24px); line-height: 1.8; font-weight: 400; font-family: 'CJONLYONENEW', 'Noto Sans KR', sans-serif; margin-bottom: 80px; word-break: keep-all; letter-spacing: -0.5px;">
+              음식은 우리가 살아있다는 감각을<br>
+              다시 선명하게 깨우는 힘이니까요<br>
+              바쁜 일상 속에서도 지금 이 순간을 놓치지 않도록<br>
+              당신의 하루에 작은 즐거움과 온기를 더합니다.
+            </p>
+          </div>
+          
+          <div class="reveal reveal-d2">
+            <h2 style="color: #fff; font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; font-size: clamp(24px, 3vw, 36px); font-weight: 900; line-height: 1.2; text-align: center; letter-spacing: -0.5px;">
+              bibigo, <span style="font-weight: 900; color: #ff6b00;">Live Delicious</span>
+            </h2>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ===== SECTION-03: 고객 리뷰 ===== -->
+    <div class="k-section section-reviews" style="background: #fff; padding: 100px 0; overflow: hidden; position: relative;">
+      <div class="section-inner">
+        <!-- 리뷰 타이틀 카피 -->
+        <div style="text-align: center; margin-bottom: 30px;">
+          <h2 class="reveal" style="margin: 0 0 24px 0;">
+            <img src="images/img_bibigo_title_new.png" alt="일상 속 비비고와 만남" style="height: 127px; width: auto; display: inline-block; vertical-align: middle;">
+          </h2>
+          <p class="reveal" style="color: #444; font-size: 18px; line-height: 1.6; font-family: 'CJONLYONENEW', 'Noto Sans KR', sans-serif; letter-spacing: -0.5px;">
+            비비고와 함께하는 미식 경험, 새로워진 비비고 로고와 마주한 순간 등<br>
+            고객님들이 직접 인증한 일상 속 비비고를 만나보세요.
+          </p>
+        </div>
+
+        <!-- 리뷰 슬라이더 래퍼 (화살표 유지용) -->
+        <div style="position: relative; max-width: 1200px; margin: 0 auto;">
+          <!-- 왼쪽 화살표 -->
+          <button onclick="prevReview()" style="position: absolute; top: 50%; left: -100px; transform: translateY(-50%); border: none; background: transparent; color: #d0d0d0; cursor: pointer; z-index: 20; display: flex; align-items: center; justify-content: center; transition: color 0.2s;" onmouseover="this.style.color='#999'" onmouseout="this.style.color='#d0d0d0'">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          
+          <!-- 오른쪽 화살표 -->
+          <button onclick="nextReview()" style="position: absolute; top: 50%; right: -100px; transform: translateY(-50%); border: none; background: transparent; color: #d0d0d0; cursor: pointer; z-index: 20; display: flex; align-items: center; justify-content: center; transition: color 0.2s;" onmouseover="this.style.color='#999'" onmouseout="this.style.color='#d0d0d0'">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+
+          <!-- 리뷰 슬라이더 본체 (JS가 내용을 덮어씌움) -->
+          <div id="reviewSlider" style="width: 100%; height: 100%;">
+            <!-- 리뷰 아이템들이 JavaScript로 동적 생성됨 -->
+          </div>
+        </div>
+
+        <!-- 하단 인디케이터 -->
+        <div style="display: flex; justify-content: center; margin-top: 50px;">
+          <div id="reviewDots" style="display: flex; gap: 10px;">
+            <!-- 페이지네이션 점들 -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SECTION: Global Achievement ===== -->
+    <div class="k-section section-global" style="background: #55c110; padding: 120px 0 150px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; color: #fff;">
+      <div class="section-inner" style="max-width: 1200px; width: 100%; padding: 0 40px;">
+
+        <!-- 섹션 메인 타이틀 -->
+        <div class="reveal" style="text-align: center; margin-bottom: 80px;">
+          <h2 style="font-family: 'Malik', 'CJONLYONENEW', sans-serif; font-size: 64px; font-weight: 900; letter-spacing: -1.5px; margin: 0; display: inline-block;">
+            GLOBAL K-FOOD BRAND
+          </h2>
+          <p style="font-family: 'CJONLYONENEW', 'Noto Sans KR', sans-serif; font-size: 20px; font-weight: 500; line-height: 1.6; margin: 24px 0 0 0; opacity: 0.9;">
+            전 세계의 식탁 위에<br>
+            한식의 새로운 기준을 만들어가는 비비고를 소개할게요
+          </p>
+        </div>
+
+        <!-- 3단 그리드 래퍼 -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px; align-items: stretch;">
+
+        <!-- Grid 1 -->
+        <div class="reveal" style="display: flex; flex-direction: column; align-items: center; position: relative;">
+          <div class="global-hover-item" style="width: 100%; max-width: 280px; display: flex; flex-direction: column; align-items: flex-start; text-align: left;">
+            <img src="images/earth_icon.png" alt="around the world" style="width: 183px; height: 152px; margin-bottom: 15px; object-fit: contain;">
+            <h3 style="font-family: 'Malik', 'CJONLYONENEW', sans-serif; font-size: 28px; font-weight: 800; margin-bottom: 20px; line-height: 1.3; letter-spacing: -0.5px;">
+              <span style="font-family: 'Malik', serif;">bibigo</span><br>around the world
+            </h3>
+            <p style="font-size: 16px; line-height: 1.7; opacity: 0.9; word-break: keep-all; margin: 0; font-family: 'CJONLYONENEW', 'Noto Sans KR', sans-serif;">
+              비비고는 전 세계 70여 개국에서<br>
+              100여 종의 한국 식품을 판매하고 있습니다.<br>
+              한식의 맛과 가치를 글로벌 시장에<br>
+              전달하고 있습니다.
+            </p>
+          </div>
+          <div style="position: absolute; right: -30px; top: 0; height: 100%; width: 1px; background-color: rgba(255, 255, 255, 0.4);"></div>
+        </div>
+
+        <!-- Grid 2 -->
+        <div class="reveal reveal-d2" style="display: flex; flex-direction: column; align-items: center; position: relative;">
+          <div class="global-hover-item" style="width: 100%; max-width: 280px; display: flex; flex-direction: column; align-items: flex-start; text-align: left;">
+            <img src="images/2011.icon.png" alt="2011 pioneer" style="width: 183px; height: 152px; margin-bottom: 15px; object-fit: contain;">
+            <h3 style="font-family: 'Malik', 'CJONLYONENEW', sans-serif; font-size: 28px; font-weight: 800; margin-bottom: 20px; line-height: 1.3; letter-spacing: -0.5px;">
+              Global<br>K-Food Pioneer
+            </h3>
+            <p style="font-size: 16px; line-height: 1.7; opacity: 0.9; word-break: keep-all; margin: 0; font-family: 'CJONLYONENEW', 'Noto Sans KR', sans-serif;">
+              비비고는 2011년, 한국 식문화의<br>
+              글로벌 확산을 목표로 출범한 브랜드입니다.<br>
+              현재 글로벌 한식 대표 브랜드로 성장했습니다.
+            </p>
+          </div>
+          <div style="position: absolute; right: -30px; top: 0; height: 100%; width: 1px; background-color: rgba(255, 255, 255, 0.4);"></div>
+        </div>
+
+        <!-- Grid 3 -->
+        <div class="reveal reveal-d4" style="display: flex; flex-direction: column; align-items: center;">
+          <div class="global-hover-item" style="width: 100%; max-width: 280px; display: flex; flex-direction: column; align-items: flex-start; text-align: left;">
+            <img src="images/first_icon.png" alt="1st in North America" style="width: 183px; height: 152px; margin-bottom: 15px; object-fit: contain;">
+            <h3 style="font-family: 'Malik', 'CJONLYONENEW', sans-serif; font-size: 28px; font-weight: 800; margin-bottom: 20px; line-height: 1.3; letter-spacing: -0.5px;">
+              No.<span style="font-family: 'CJONLYONENEW', Arial, sans-serif;">1</span><br>in North America
+            </h3>
+            <p style="font-size: 16px; line-height: 1.7; opacity: 0.9; word-break: keep-all; margin: 0; font-family: 'CJONLYONENEW', 'Noto Sans KR', sans-serif;">
+              비비고 만두는 북미 시장에서<br>
+              점유율 1위를 기록하고 있습니다.
+            </p>
+          </div>
+        </div>
+
+        </div> <!-- End of 3단 그리드 -->
+      </div>
+    </div>
+
+    <!-- ===== SECTION-12: Our Products & CTA ===== -->
+    <div class="k-section section-our-products" id="ourProducts" style="position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #f3ede3; padding: 40px 0 50px 0;">
+      
+      <!-- Typography: OUR -->
+      <div style="font-family: 'Malik', serif; font-size: 13vw; font-weight: 900; line-height: 1.1; color: #173822; text-transform: uppercase; letter-spacing: -2px; z-index: 1; margin-bottom: -5vh;">
+        Our
+      </div>
+
+      <!-- Image Carousel -->
+      <div class="product-carousel" id="productCarousel" style="position: relative; z-index: 2; width: 100%; height: 35vh; min-height: 300px; display: flex; align-items: center; justify-content: center;">
+        <!-- Images injected via JS -->
+      </div>
+
+      <!-- Typography: PRODUCTS -->
+      <div style="font-family: 'Malik', serif; font-size: 13vw; font-weight: 900; line-height: 1.1; color: #173822; text-transform: uppercase; letter-spacing: -2px; z-index: 1; margin-top: -1vh;">
+        Products
+      </div>
+
+      <!-- Integrated CTA -->
+      <div class="integrated-cta" style="position: relative; z-index: 3; text-align: center; margin-top: -4vh; margin-bottom: 40px;">
+        <div class="k-title" style="color: #111; font-size: 42px; font-weight: 900; line-height: 1.3; margin-bottom: 24px; font-family: 'Malik', 'CJONLYONENEW', 'Noto Sans KR', sans-serif;">
+          더 많은 <span style="color: #173822; font-family: 'Malik', serif;">bibigo</span>들을<br>만나볼까요?
+        </div>
+        <a href="https://www.cjthemarket.com/pc/search?query=%EB%B9%84%EB%B9%84%EA%B3%A0" target="_blank" class="btn--more" style="display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 20px 50px; background: #55c110; color: #fff; border-radius: 50px; font-size: 18px; font-weight: 700; line-height: 1; text-align: center; text-decoration: none; transition: all 0.3s; font-family: 'Malik', 'CJONLYONENEW', 'Noto Sans KR', sans-serif; box-shadow: 0 10px 20px rgba(85,193,16,0.3); padding-left: 57px; padding-right: 43px;">
+          모든 bibigo 제품 보기 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: block;"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- ===== SECTION-13: 다른 브랜드관 ===== -->
+    <div class="k-section section-13">
+      <div class="section-inner">
+        <div class="k-title reveal">
+          다른 브랜드관의 이야기도<br>
+          <strong>만나보세요</strong>
+        </div>
+        <div class="k-list-wrap reveal">
+          <div class="k-list">
+            <ul>
+              <li>
+                <a href="https://www.cjthemarket.com/pc/brand/brandDetail?cjBrndCd=021012" target="_blank">
+                  <img src="images/brand-thumb-hatban.jpg" alt="햇반" onerror="this.src='images/brand-thumb-hatban.jpg'">
+                </a>
+              </li>
+              <li>
+                <a href="https://www.cjthemarket.com/pc/brand/brandDetail?cjBrndCd=022012" target="_blank">
+                  <img src="images/brand-thumb-gome.jpg" alt="고메" onerror="this.parentElement.style.background='#e8f0e8'">
+                </a>
+              </li>
+              <li>
+                <a href="https://www.cjthemarket.com/pc/brand/brandDetail?cjBrndCd=021001" target="_blank">
+                  <img src="images/brand-thumb-backseol.jpg" alt="백설" onerror="this.parentElement.style.background='#e8e8f5'">
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /member-section -->
+</div><!-- /k-section-list -->
+
+<!-- FAQ 모달 -->
+<div class="faq-modal" id="faqModal" onclick="if(event.target===this)closeFaq()">
+  <div class="faq-modal-inner">
+    <button class="faq-modal-close" onclick="closeFaq()">✕</button>
+    <p class="faq-modal-q" id="faqQ"></p>
+    <p class="faq-modal-a" id="faqA"></p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="brand-footer">
+  <img class="brand-footer-logo" src="https://img.cjthemarket.com/cjom/web/images/common/cj-logo.svg" alt="CJ제일제당" onerror="this.style.display='none'">
+  <span class="brand-footer-text">© CJ CHEILJEDANG CORP. ALL RIGHTS RESERVED. &nbsp;|&nbsp; bibigo 브랜드관 리뉴얼 기획안</span>
+</footer>
+
+<script>
+/* ==========================================
+   HERO SLIDER
+   ========================================== */
+const heroSlides = document.querySelectorAll('#heroSlider .hero-slide');
+if(heroSlides.length > 0) {
+  let currentSlide = 0;
+  setInterval(() => {
+    heroSlides[currentSlide].classList.remove('active');
+    currentSlide = (currentSlide + 1) % heroSlides.length;
+    heroSlides[currentSlide].classList.add('active');
+  }, 5000);
+}
+
+/* ==========================================
+   SCROLL REVEAL
+   ========================================== */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); });
+}, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ==========================================
+   REVIEW SECTION - Horizontal Slider
+   ========================================== */
+const reviewsData = [{"번호":1,"작성일":"2024-04-17","작성자명":"김민*","별점":5,"리뷰 제목":"온 가족이<br>좋아하는 만두!","리뷰 내용":"bibigo 왕교자 정말 맛있어요. 피가 얇고 속이 꽉 차있어서 한 입 베어물면 육즙이 팡! 터져요. 에어프라이어로 구워 먹으면 바삭하니 더 맛있더라고요. 냉동실에 항상 쟁여놓고 먹습니다.","이미지URL":"images/review1.jpg","제품명":"bibigo 왕교자","도움됨 수":128,"비고":null},{"번호":2,"작성일":"2024-04-16","작성자명":"박서*","별점":5,"리뷰 제목":"출시하자마자<br>바로 구매!","리뷰 내용":"비비고 새로 나온 김치왕교자 완전 대박이에요! 김치가 아삭아삭하고 매콤한 게 딱 제 스타일. 술안주로도 완벽하고 밥반찬으로도 최고. 특히 참기름에 찍어먹으면 진짜 환상입니다!","이미지URL":"images/review2.jpg","제품명":"bibigo 김치왕교자","도움됨 수":95,"비고":"신제품"},{"번호":3,"작성일":"2024-04-15","작성자명":"이지*","별점":4,"리뷰 제목":"간편하고 맛도 좋아요","리뷰 내용":"바쁜 아침에 bibigo 미니 핫도그 전자렌지에 1분이면 끝! 아이들 간식으로도 좋고, 제가 야식으로 먹기에도 딱이에요. 소스 짜먹는 재미도 있고요.","이미지URL":"images/review3.jpg","제품명":"bibigo 미니핫도그","도움됨 수":67,"비고":null},{"번호":4,"작성일":"2024-04-14","작성자명":"최유*","별점":5,"리뷰 제목":"명절 선물로 최고!","리뷰 내용":"명절 때 친정에 bibigo 왕만두 선물세트 들고 갔더니 너무 좋아하시더라고요. 개별포장이라 먹기도 편하고, 맛도 집에서 정성들여 빚은 것처럼 찐~해요. 다음에도 또 사갈 예정입니다.","이미지URL":"images/review4.jpg","제품명":"bibigo 왕만두 선물세트","도움됨 수":152,"비고":"선물용"},{"번호":5,"작성일":"2024-04-13","작성자명":"정현*","별점":5,"리뷰 제목":"해외에서도 bibigo!","리뷰 내용":"미국 사는데 한국마트에서 비비고 만두 발견하고 너무 반가웠어요. 역시 CJ! 해외 어디가도 비비고만 있으면 한국 맛 그대로 즐길 수 있어요. 가격은 좀 비싸지만 그만한 가치 있습니다.","이미지URL":"images/review5.jpg","제품명":"bibigo 고기만두","도움됨 수":203,"비고":"해외구매"},{"번호":6,"작성일":"2024-04-12","작성자명":"강수*","별점":4,"리뷰 제목":"1인 가구 필수템","리뷰 내용":"혼자 살면서 요리하기 귀찮을 때 bibigo 제품들 정말 유용해요. 특히 고기만두는 단백질도 챙기고 든든하게 한 끼 때우기 좋아요. 냉동실 필수 아이템!","이미지URL":"images/review6.png","제품명":"bibigo 고기만두","도움됨 수":89,"비고":null},{"번호":7,"작성일":"2024-04-11","작성자명":"윤지*","별점":5,"리뷰 제목":"아이 이유식<br>대용으로 좋아요","리뷰 내용":"돌 지난 아기 간식으로 bibigo 미니만두 쪄서 주는데 진짜 잘 먹어요! 크기도 작아서 아이 입에 딱 맞고, 재료도 믿을 수 있어서 안심하고 줍니다. 엄마들한테 강추!","이미지URL":"images/review7.jpg","제품명":"bibigo 미니만두","도움됨 수":174,"비고":"육아맘"}];
+
+let currentReviewIndex = 0;
+
+function getStars(rating) {
+  return '★'.repeat(rating) + '☆'.repeat(5 - rating);
+}
+
+function createTextHTML(review, index) {
+  const isFirst = index === 0;
+  
+  // 제품명과 타이틀에 등장하는 영문 'bibigo' 에만 말릭 폰트를 적용하고, 다른 글자나 숫자는 깨지지 않게 보호
+  const nameFiltered = review['제품명'].replace(/bibigo/gi, `<span style="font-family: 'Malik', serif;">bibigo</span>`);
+  const titleFiltered = review['리뷰 제목'].replace(/bibigo/gi, `<span style="font-family: 'Malik', serif;">bibigo</span>`);
+
+  return `
+    <div class="review-text" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; opacity: ${isFirst ? 1 : 0}; pointer-events: ${isFirst ? 'auto' : 'none'}; z-index: ${isFirst ? 10 : 1}; transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);">
+      <span style="display: inline-block; background: #55c110; color: #fff; padding: 10px 20px; border-radius: 24px; font-size: 14px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 16px; align-self: flex-start; font-family: 'CJONLYONENEW', sans-serif;">${nameFiltered}</span>
+      <h2 style="font-size: 40px; font-weight: 900; color: #173822; line-height: 1.3; margin-bottom: 20px; text-align: left; font-family: 'CJONLYONENEW', 'Noto Sans KR', sans-serif;">
+        ${titleFiltered}
+      </h2>
+      <p style="font-size: 15px; color: #555; line-height: 1.8; margin-bottom: 24px; text-align: left; font-family: 'CJONLYONENEW', 'Noto Sans KR', sans-serif;">
+        ${review['리뷰 내용']}
+      </p>
+      <div style="display: flex; align-items: center; gap: 20px;">
+        <div style="color: #ffc107; font-size: 20px;">${getStars(review['별점'])}</div>
+        <span style="color: #999; font-size: 14px; font-family: 'CJONLYONENEW', 'Noto Sans KR', sans-serif;">${review['작성자명']} · ${review['작성일']}</span>
+      </div>
+    </div>
+  `;
+}
+
+function createImageHTML(review, index) {
+  const hasImage = review['이미지URL'] && review['이미지URL'].trim() !== '';
+  const rotations = [0, 2, -2, 3, -1, 2, -3, 1]; // 각 카드의 회전 각도
+  const rotation = rotations[index % rotations.length];
+  const scale = 0.95; // 뒤 카드들은 살짝 작게
+  const zIndex = 10 - index; // 뒤로 갈수록 z-index 낮아짐
+  const yOffset = index * 8; // 카드마다 8px씩 아래로
+  
+  return `
+    <div class="review-image" style="position: absolute; z-index: ${zIndex}; top: 50%; left: 58%; width: 380px; height: 380px; margin-top: -190px; margin-left: -190px; border-radius: 24px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.15); background: ${hasImage ? '#f4f4f4' : 'linear-gradient(135deg, #55c110, #1ba774)'}; transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); transform: rotate(${rotation}deg) scale(${scale}) translateY(${yOffset}px); display: flex; align-items: center; justify-content: center;">
+      ${hasImage ? `
+        <img src="${review['이미지URL']}" alt="${review['리뷰 제목']}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='https://image.cjthemarket.com/goods/2023/review_img01.jpg';">
+      ` : `
+        <div style="text-align: center; color: #fff;">
+          <div style="font-size: 80px; margin-bottom: 20px;">🥟</div>
+          <div style="font-size: 24px; font-weight: 700;">${review['제품명']}</div>
+        </div>
+      `}
+    </div>
+  `;
+}
+
+function renderReviewSlider() {
+  const slider = document.getElementById('reviewSlider');
+  if (!slider) return;
+  
+  slider.style.position = 'relative';
+  slider.style.height = '480px';
+  slider.style.display = 'flex';
+  // 포토샵 스케치 반영 (리뷰 섹션 뒤에 배경으로 둥근 회색 박스 배치)
+  slider.style.background = '#f9f9fa'; 
+  slider.style.borderRadius = '40px';
+  slider.style.border = '1px solid #f0f0f2';
+  slider.style.padding = '0 80px';
+  slider.style.boxSizing = 'border-box';
+  
+  slider.innerHTML = `
+    <div style="flex: 1; position: relative; height: 100%; max-width: 500px;">
+      ${reviewsData.slice(0, 7).map((review, i) => createTextHTML(review, i)).join('')}
+    </div>
+    <div style="flex: 1; position: relative; height: 100%; display: flex; align-items: center; justify-content: center;">
+      ${reviewsData.slice(0, 7).map((review, i) => createImageHTML(review, i)).join('')}
+    </div>
+  `;
+  
+  // 페이지네이션 점 생성
+  const dots = document.getElementById('reviewDots');
+  if (dots) {
+    dots.innerHTML = reviewsData.slice(0, 7).map((_, index) => 
+      `<button onclick="goToReview(${index})" style="width: 12px; height: 12px; border-radius: 50%; border: none; background: ${index === 0 ? '#1ba774' : '#ddd'}; cursor: pointer; transition: all 0.3s;" data-dot="${index}"></button>`
+    ).join('');
+  }
+  
+  requestAnimationFrame(() => goToReview(0));
+}
+
+function goToReview(index) {
+  const texts = document.querySelectorAll('.review-text');
+  const images = document.querySelectorAll('.review-image');
+  const dots = document.querySelectorAll('[data-dot]');
+  const N = texts.length;
+  if(N === 0) return;
+  
+  texts.forEach((txt, i) => {
+    if (i === index) {
+      txt.style.opacity = '1';
+      txt.style.pointerEvents = 'auto';
+      txt.style.zIndex = '10';
+      txt.style.transform = 'translateY(0) scale(1)';
+    } else {
+      txt.style.opacity = '0';
+      txt.style.pointerEvents = 'none';
+      txt.style.zIndex = '1';
+      txt.style.transform = 'translateY(15px) scale(0.98)';
+    }
+  });
+  
+  images.forEach((img, i) => {
+    const rel = (i - index + N) % N;
+    
+    // 모든 카드에 대하여 일관된 트랜지션을 유지하여 깜빡임(뚝뚝 끊김) 현상 완전 제거
+    img.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+
+    // Stacked Cards Effect: Slightly angled and offset
+    if (rel === 0) { // Active (Front Card)
+      img.style.opacity = '1';
+      img.style.filter = 'brightness(1)';
+      img.style.zIndex = '10';
+      img.style.transform = 'translate(0, 0) scale(1) rotate(0deg)';
+      img.style.pointerEvents = 'auto';
+      img.style.boxShadow = '0 20px 40px rgba(0,0,0,0.15)';
+    } else if (rel === 1) { // Card 2 (behind, tilted right)
+      // 배경 카드들의 opacity가 0.5 이하로 낮아지면 
+      // 최상단 카드가 벗겨질 때 겹쳐지며 뒷 흰 배경색이 비치는 '블랭크 현상'이 생깁니다.
+      // 따라서 opacity를 1로 유지하고 brightness 로 원근감을 줍니다.
+      img.style.opacity = '1';
+      img.style.filter = 'brightness(0.85)';
+      img.style.zIndex = '9';
+      img.style.transform = 'translate(0, 20px) scale(0.95) rotate(1.5deg)';
+      img.style.pointerEvents = 'none';
+      img.style.boxShadow = '0 10px 20px rgba(0,0,0,0.12)';
+    } else if (rel === 2) { // Card 3 (behind, tilted left)
+      img.style.opacity = '1';
+      img.style.filter = 'brightness(0.7)';
+      img.style.zIndex = '8';
+      img.style.transform = 'translate(0, 40px) scale(0.9) rotate(-1.5deg)';
+      img.style.pointerEvents = 'none';
+      img.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+    } else if (rel === N - 1) { // Previous Card (fades out in place)
+      img.style.opacity = '0';
+      img.style.filter = 'brightness(1)';
+      img.style.zIndex = '11';
+      // 사라질 때 위로 튀어오르는 모션을 제거하고 제자리에서 깔끔하게 페이드아웃
+      img.style.transform = 'translate(0, 0) scale(1) rotate(0deg)';
+      img.style.pointerEvents = 'none';
+    } else { // Hidden Cards stack in center bottom quietly
+      img.style.opacity = '0';
+      img.style.filter = 'brightness(0.7)';
+      img.style.zIndex = '1';
+      img.style.transform = 'translate(0, 60px) scale(0.8) rotate(0deg)';
+      img.style.pointerEvents = 'none';
+    }
+  });
+  
+  dots.forEach((dot, i) => {
+    dot.style.background = i === index ? '#1ba774' : '#ddd';
+    dot.style.transform = i === index ? 'scale(1.3)' : 'scale(1)';
+  });
+  
+  currentReviewIndex = index;
+}
+
+function nextReview() {
+  const texts = document.querySelectorAll('.review-text');
+  const maxIndex = Math.min(texts.length, 7) - 1;
+  goToReview(currentReviewIndex >= maxIndex ? 0 : currentReviewIndex + 1);
+}
+
+function prevReview() {
+  const texts = document.querySelectorAll('.review-text');
+  const maxIndex = Math.min(texts.length, 7) - 1;
+  goToReview(currentReviewIndex <= 0 ? maxIndex : currentReviewIndex - 1);
+}
+
+// 자동 슬라이드 (7초마다)
+let autoSlideInterval = setInterval(nextReview, 7000);
+
+// 마우스 호버시 자동 슬라이드 멈춤
+if (document.getElementById('reviewSlider')) {
+  document.getElementById('reviewSlider').addEventListener('mouseenter', () => {
+    clearInterval(autoSlideInterval);
+  });
+  document.getElementById('reviewSlider').addEventListener('mouseleave', () => {
+    autoSlideInterval = setInterval(nextReview, 7000);
+  });
+}
+
+// 초기 렌더링
+if (document.getElementById('reviewSlider')) {
+  renderReviewSlider();
+}
+
+/* ==========================================
+   OUR PRODUCTS - Infinite Carousel
+   ========================================== */
+const productImages = [
+  'images/bibigo2_product_img_01.png',
+  'images/bibigo2_product_img_02.png',
+  'images/bibigo2_product_img_03.png',
+  'images/bibigo2_product_img_04.png',
+  'images/bibigo2_product_img_05.png',
+  'images/bibigo2_product_img_06.png',
+  'images/bibigo2_product_img_07.png',
+  'images/bibigo2_product_img_08.png'
+];
+
+let cpIndex = 0;
+const N_PROD = productImages.length;
+
+function renderProductSlider() {
+  const pc = document.getElementById('productCarousel');
+  if (!pc) return;
+  pc.innerHTML = productImages.map((src, i) => `
+    <div class="prod-item" data-idx="${i}" style="position: absolute; top: 50%; left: 50%; width: 450px; height: 450px; margin-top: -225px; margin-left: -225px; transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1); display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="goToProduct(${i})">
+      <img src="${src}" style="max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15));" onerror="this.style.display='none'">
+    </div>
+  `).join('');
+  
+  updateProductSlider();
+}
+
+function updateProductSlider() {
+  const items = document.querySelectorAll('.prod-item');
+  items.forEach((el) => {
+    const i = parseInt(el.getAttribute('data-idx'));
+    // Calculate shortest circular distance
+    let diff = i - cpIndex;
+    if (diff > N_PROD / 2) diff -= N_PROD;
+    else if (diff < -N_PROD / 2) diff += N_PROD;
+    
+    let tx = 0;
+    let scale = 1;
+    let opacity = 1;
+    let zIdx = 10 - Math.abs(Math.round(diff));
+    
+    if (diff === 0) {
+      scale = 1.3;
+      opacity = 1;
+      tx = 0;
+    } else {
+      scale = 0.6 - (Math.abs(diff) * 0.1); 
+      if (scale < 0) scale = 0;
+      opacity = 1 - (Math.abs(diff) * 0.3);
+      if (opacity < 0) opacity = 0;
+      
+      tx = Math.sign(diff) * (500 + (Math.abs(diff) - 1) * 300);
+    }
+    
+    el.style.transform = `translate(${tx}px, 0) scale(${scale})`;
+    el.style.opacity = Math.max(0, opacity);
+    el.style.zIndex = zIdx;
+    el.style.pointerEvents = opacity > 0 ? 'auto' : 'none';
+  });
+}
+
+function goToProduct(idx) {
+  cpIndex = idx;
+  updateProductSlider();
+}
+
+function nextProduct() {
+  cpIndex = (cpIndex + 1) % N_PROD;
+  updateProductSlider();
+}
+
+// Auto slide
+let prodInterval;
+if (document.getElementById('productCarousel')) {
+  renderProductSlider();
+  prodInterval = setInterval(nextProduct, 3000);
+  
+  document.getElementById('productCarousel').addEventListener('mouseenter', () => clearInterval(prodInterval));
+  document.getElementById('productCarousel').addEventListener('mouseleave', () => prodInterval = setInterval(nextProduct, 3000));
+}
+
+</script>
+</body>
+</html>
