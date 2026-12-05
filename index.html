@@ -111,8 +111,8 @@ body, p, span, div, h1, h2, h3, h4, h5, h6 {
 }
 .brand-list .brand-item.active .brand-thumb::after {
   position: absolute;
-  left: -2px; top: -2px;
-  width: 64px; height: 64px;
+  inset: -2px;
+  box-sizing: border-box;
   border: 2px solid #1ba774;
   content: '';
   border-radius: 100%;
@@ -124,8 +124,8 @@ body, p, span, div, h1, h2, h3, h4, h5, h6 {
   display: block;
   filter: grayscale(1) opacity(.5);
   transition: all 0.2s;
-  margin-left: 5px;
 }
+.brand-list .brand-item:nth-child(3) img { height: 32px; } /* 고메는 양옆 띠가 길어 원 안에 여유를 두도록 한 단계 작게 */
 .brand-list .brand-item.active img,
 .brand-list .brand-item:hover img { filter: none; opacity: 1; }
 .brand-list .brand-item .brand-name {
